@@ -2,11 +2,11 @@
 
 
 const SITE = {
-  name: 'Your Name',          // Used in the wordmark, hero and footer
+  name: 'Ethan',          // Used in the wordmark, hero and footer
   intro: '',                  // Short personal introduction for the hero
   profileImage: '',           // e.g. 'assets/images/me.jpg' (leave '' for none)
   profileImageAlt: '',        // Describe the image if you add one
-  githubUrl: '',              // e.g. 'https://github.com/your-username'
+  githubUrl: 'https://github.com/SluGurMan',              // e.g. 'https://github.com/your-username'
   showEducation: true,        // true / false to show or hide Education
   about: {
     introduction: '',
@@ -39,8 +39,21 @@ const EDUCATION = {
     details: '',              // optional extra information
   },
 */
-const PROJECTS = [];
+const PROJECTS = [
 
+  {
+    title: 'test',
+    description: 'test',
+    category: 'test',             // Development | Data & Analytics | Gaming | Creative | Education | Other
+    status: 'test',               // e.g. 'Completed', 'In progress'
+    tech: ['test'],                 // tools / technologies used
+    thumbnail: 'https://cdn.discordapp.com/attachments/968957775097000006/1576346398016675890/58v9297.png?ex=6b0c967c&is=6b0b44fc&hm=148917f0e220807473e5e02853a5354c9ab0498ef78ef1d96e70d4646ac1102c&',            // 'assets/images/file.png' or an https:// URL
+    thumbnailAlt: 'test',         // describe the image
+    github: 'https://github.com/SluGurMan/slugurman.github.io',               // https:// repository link
+    demo: '',                 // https:// live demo link
+    details: 'test',              // optional extra information
+  },
+];
 /* SKILLS - one object per category. Template:
   { category: 'Programming', items: ['...', '...'] },
 */
