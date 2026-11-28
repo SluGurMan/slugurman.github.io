@@ -77,7 +77,8 @@ h1, h2, h3, p { margin: 0; }
 .section { padding: clamp(4rem, 8vw, 6.5rem) 0; }
 .section-alt { background: var(--surface); border-block: 1px solid var(--border); }
 .section-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
-.section-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15; }
+.section-head h1, .section-head h2 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15; }
+.page-main { min-height: calc(100vh - var(--header-h) - 120px); }
 
 /* About */
 .about-grid { display: grid; grid-template-columns: 1fr; gap: 2.5rem; }
@@ -88,10 +89,13 @@ h1, h2, h3, p { margin: 0; }
 .tag-list { display: flex; flex-wrap: wrap; gap: .5rem; }
 .tag { padding: .3rem .75rem; border: 1px solid var(--border-strong); border-radius: 999px; font-size: .85rem; color: var(--muted); }
 .education { padding: 1.5rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
-.education h3 { font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+.education h2 { font-family: var(--mono); font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
 .edu-institution { font-weight: 600; }
 .edu-course { color: var(--text); }
 .edu-status { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+.example-card { display: grid; gap: .75rem; margin-top: 2rem; padding: 1.5rem; border: 1px dashed var(--border-strong); border-radius: var(--radius); background: rgba(255, 255, 255, 0.02); color: var(--muted); }
+.example-card h2 { color: var(--text); font-size: 1.1rem; }
+.example-label { color: var(--accent); font-family: var(--mono); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
 
 /* Empty state */
 .empty { display: grid; place-items: center; min-height: 180px; padding: 2rem; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); font-size: .95rem; text-align: center; background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent); }

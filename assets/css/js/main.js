@@ -132,10 +132,20 @@ function renderSiteBasics() {
   setText('hero-name', SITE.name);
   setText('footer-name', SITE.name);
   setText('year', String(new Date().getFullYear()));
-  if (SITE.name) document.title = SITE.name + ' | Portfolio';
+  if (SITE.name) {
+    const page = window.location.pathname.split('/').pop() || 'index.html';
+    const pageTitles = {
+      'index.html': 'Portfolio',
+      'about.html': 'About',
+      'projects.html': 'Projects',
+      'skills.html': 'Skills',
+      'working.html': 'Currently Working On',
+    };
+    document.title = SITE.name + ' | ' + (pageTitles[page] || 'Portfolio');
+  }
 
   const intro = document.getElementById('hero-intro');
-  if (SITE.intro && SITE.intro.trim()) {
+  if (intro && SITE.intro && SITE.intro.trim()) {
     intro.textContent = SITE.intro;
     intro.hidden = false;
   }
@@ -144,11 +154,13 @@ function renderSiteBasics() {
   if (img) {
     const media = document.getElementById('hero-media');
     const visual = document.getElementById('hero-visual');
-    const photo = make('img', 'profile-image');
-    photo.src = img;
-    photo.alt = SITE.profileImageAlt || '';
-    photo.decoding = 'async';
-    media.replaceChild(photo, visual);
+    if (media && visual) {
+      const photo = make('img', 'profile-image');
+      photo.src = img;
+      photo.alt = SITE.profileImageAlt || '';
+      photo.decoding = 'async';
+      media.replaceChild(photo, visual);
+    }
   }
 
   const gh = safeLink(SITE.githubUrl);
@@ -161,6 +173,7 @@ function renderSiteBasics() {
 
 function renderAbout() {
   const body = document.getElementById('about-body');
+  if (!body) return;
   const a = SITE.about || {};
   const blocks = [
     ['Introduction', a.introduction],
@@ -195,6 +208,7 @@ function renderProjects() {
   const grid = document.getElementById('project-grid');
   const empty = document.getElementById('projects-empty');
   const filters = document.getElementById('project-filters');
+  if (!grid || !empty || !filters) return;
 
   if (!PROJECTS.length) { empty.hidden = false; return; }
 
@@ -264,6 +278,7 @@ function renderProjects() {
 function renderSkills() {
   const grid = document.getElementById('skills-grid');
   const empty = document.getElementById('skills-empty');
+  if (!grid || !empty) return;
   let count = 0;
   SKILLS.forEach((group) => {
     const items = nonEmptyList(group.items);
@@ -281,6 +296,7 @@ function renderSkills() {
 function renderWorking() {
   const grid = document.getElementById('working-grid');
   const empty = document.getElementById('working-empty');
+  if (!grid || !empty) return;
   if (!CURRENTLY_WORKING_ON.length) { empty.hidden = false; return; }
 
   CURRENTLY_WORKING_ON.forEach((w) => {
@@ -317,6 +333,7 @@ function renderWorking() {
 function setupNav() {
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('site-nav');
+  if (!toggle || !nav) return;
   const closeMenu = () => { nav.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); };
 
   toggle.addEventListener('click', () => {
@@ -327,9 +344,15 @@ function setupNav() {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
 
   // Active section highlighting
-  const links = [...nav.querySelectorAll('a[href^="#"]')];
-  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
-  if ('IntersectionObserver' in window) {
+  const links = [...nav.querySelectorAll('a[href]')];
+  const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+  links.forEach((link) => {
+    if (link.getAttribute('href') === currentPage) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  const sectionLinks = links.filter((link) => link.getAttribute('href').startsWith('#'));
+  const byId = new Map(sectionLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+  if (byId.size && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -345,6 +368,7 @@ function setupNav() {
 function setupBackToTop() {
   const btn = document.getElementById('to-top');
   const header = document.querySelector('.site-header');
+  if (!btn || !header) return;
   let ticking = false;
   const update = () => {
     btn.hidden = window.scrollY < 600;

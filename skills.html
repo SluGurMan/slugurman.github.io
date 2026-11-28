@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Skills | Ethan</title>
+  <meta name="description" content="Skills and tools used by Ethan.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='%233b82f6' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/css/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html" id="wordmark"></a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="skills.html">Skills</a></li><li><a href="working.html">Currently Working On</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="section page-main">
+    <div class="container">
+      <header class="section-head" data-reveal><p class="eyebrow">Toolkit</p><h1>Skills</h1></header>
+      <div class="skills-grid" id="skills-grid"></div>
+      <div class="empty" id="skills-empty" data-reveal hidden><p>No skills listed yet.</p></div>
+      <aside class="example-card" data-reveal aria-label="Skills section example">
+        <p class="example-label">Example entry — replace before publishing</p>
+        <h2>[A category you can support with real examples]</h2>
+        <div class="tag-list"><span class="tag">[A skill you use]</span><span class="tag">[Another skill you use]</span></div>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="wordmark" href="index.html" id="footer-wordmark"></a>
+      <nav aria-label="Footer"><ul class="footer-links">
+        <li><a href="about.html">About</a></li><li><a href="projects.html">Projects</a></li><li><a href="skills.html">Skills</a></li><li><a href="working.html">Currently Working On</a></li><li id="footer-github" hidden></li>
+      </ul></nav>
+      <p class="copyright">&copy; <span id="year"></span> <span id="footer-name"></span></p>
+    </div>
+  </footer>
+  <button class="to-top" id="to-top" aria-label="Back to top" hidden><span aria-hidden="true">↑</span></button>
+</body>
+</html>
