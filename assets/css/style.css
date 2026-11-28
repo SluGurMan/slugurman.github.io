@@ -186,7 +186,6 @@ body::after {
 @keyframes drift-a { to { transform: translate3d(18vmax, 12vmax, 0) scale(1.15); } }
 @keyframes drift-b { to { transform: translate3d(-16vmax, -10vmax, 0) scale(1.1); } }
 
-.js [data-reveal]:not(.is-visible) { opacity: 0; }
 .js [data-reveal].is-visible { opacity: 1; animation: rise 0.85s var(--ease) var(--d, 0ms) backwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 
