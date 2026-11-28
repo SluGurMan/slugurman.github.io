@@ -6,11 +6,11 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: data:; font-src 'self'; connect-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Personal Portfolio</title>
-  <meta name="description" content="A personal space showcasing the things I build, the ideas I explore and the projects I work on.">
+  <meta name="description" content="Ethan's portfolio. Currently studying T-Level Data Analytics at East Durham College.">
   <meta name="theme-color" content="#0a0c10">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Building, Exploring &amp; Creating.">
-  <meta property="og:description" content="A personal space showcasing the things I build, the ideas I explore and the projects I work on.">
+  <meta property="og:title" content="Ethan | Portfolio">
+  <meta property="og:description" content="Currently studying T-Level Data Analytics at East Durham College. Explore Ethan's portfolio and projects.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a0d12'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='%233b82f6' stroke-width='2.5'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="assets/css/style.css">
   <script src="assets/css/js/main.js" defer></script>
@@ -38,95 +38,63 @@
 
   <main id="main">
     <!-- HOME -->
-    <section id="home" class="hero" aria-labelledby="hero-title">
+    <section id="home" class="hero home-hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow" id="hero-name"></p>
-          <h1 id="hero-title">Building, Exploring &amp; Creating.</h1>
-          <p class="lead">A personal space showcasing the things I build, the ideas I explore and the projects I work on.</p>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Portfolio <span class="eyebrow-divider">/</span> <span id="hero-name"></span></p>
+          <h1 id="hero-title">A place for <span class="hero-highlight">projects</span>, learning &amp; ideas.</h1>
+          <p class="lead">I’m currently studying T-Level Data Analytics at East Durham College. Explore my projects and the rest of my portfolio.</p>
           <p class="hero-intro" id="hero-intro" hidden></p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="projects.html">View Projects</a>
-            <a class="btn btn-ghost" href="about.html">About Me</a>
+            <a class="btn btn-ghost" href="about.html">More About Me <span aria-hidden="true">↗</span></a>
+            <a class="home-github" id="home-github" hidden target="_blank" rel="noopener noreferrer">GitHub profile <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <div class="hero-media" id="hero-media">
-          <svg class="hero-visual" id="hero-visual" viewBox="0 0 480 360" aria-hidden="true" focusable="false">
-            <rect class="v-frame" x="1" y="1" width="478" height="358" rx="14"/>
-            <path class="v-grid" d="M24 60H456M24 120H456M24 180H456M24 240H456M24 300H456"/>
-            <rect class="v-bar" x="40"  y="230" width="28" height="70" rx="3"/>
-            <rect class="v-bar" x="94"  y="190" width="28" height="110" rx="3"/>
-            <rect class="v-bar" x="148" y="210" width="28" height="90" rx="3"/>
-            <rect class="v-bar" x="202" y="150" width="28" height="150" rx="3"/>
-            <rect class="v-bar" x="256" y="180" width="28" height="120" rx="3"/>
-            <rect class="v-bar" x="310" y="120" width="28" height="180" rx="3"/>
-            <rect class="v-bar" x="364" y="160" width="28" height="140" rx="3"/>
-            <rect class="v-bar" x="418" y="100" width="28" height="200" rx="3"/>
-            <path class="v-line" d="M54 206L108 166L162 186L216 126L270 156L324 96L378 136L432 76"/>
-            <circle class="v-dot" cx="432" cy="76" r="5"/>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about" class="section" aria-labelledby="about-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">About</p>
-          <h2 id="about-title">About Me</h2>
-        </header>
-        <div class="about-grid">
-          <div class="about-body" id="about-body" data-reveal></div>
-          <aside class="education" id="education" data-reveal hidden aria-labelledby="edu-title">
-            <h3 id="edu-title">Education</h3>
-            <p class="edu-institution" id="edu-institution"></p>
-            <p class="edu-course" id="edu-course"></p>
-            <p class="edu-status" id="edu-status"></p>
+          <div class="hero-visual hero-orbit" id="hero-visual" aria-hidden="true">
+            <span class="orbit-ring orbit-ring-one"></span>
+            <span class="orbit-ring orbit-ring-two"></span>
+            <span class="orbit-ring orbit-ring-three"></span>
+            <span class="orbit-spark orbit-spark-one"></span>
+            <span class="orbit-spark orbit-spark-two"></span>
+            <span class="orbit-core" id="hero-monogram">E</span>
+          </div>
+          <aside class="study-card" data-reveal>
+            <span class="study-indicator"><span class="study-dot" aria-hidden="true"></span> Currently studying</span>
+            <strong>T-Level Data Analytics</strong>
+            <span>East Durham College</span>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section section-alt" aria-labelledby="projects-title">
+    <section class="home-explore section" aria-labelledby="explore-title">
       <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">Work</p>
-          <h2 id="projects-title">Projects</h2>
+        <header class="explore-heading" data-reveal>
+          <div>
+            <p class="eyebrow">Take a look around</p>
+            <h2 id="explore-title">Explore the portfolio</h2>
+          </div>
+          <span class="explore-caption">Choose a section to get started</span>
         </header>
-        <div class="filters" id="project-filters" role="group" aria-label="Filter projects by category" hidden></div>
-        <div class="project-grid" id="project-grid"></div>
-        <div class="empty" id="projects-empty" data-reveal hidden>
-          <p>No projects published yet.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section" aria-labelledby="skills-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">Toolkit</p>
-          <h2 id="skills-title">Skills</h2>
-        </header>
-        <div class="skills-grid" id="skills-grid"></div>
-        <div class="empty" id="skills-empty" data-reveal hidden>
-          <p>No skills listed yet.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- CURRENTLY WORKING ON -->
-    <section id="working" class="section section-alt" aria-labelledby="working-title">
-      <div class="container">
-        <header class="section-head" data-reveal>
-          <p class="eyebrow">In progress</p>
-          <h2 id="working-title">Currently Working On</h2>
-        </header>
-        <div class="working-grid" id="working-grid"></div>
-        <div class="empty" id="working-empty" data-reveal hidden>
-          <p>Nothing in progress right now.</p>
+        <div class="explore-grid">
+          <a class="explore-card" href="about.html" data-reveal>
+            <span class="explore-number">01</span><span class="explore-arrow" aria-hidden="true">↗</span>
+            <h3>About</h3><p>A little more about me and my education.</p>
+          </a>
+          <a class="explore-card" href="projects.html" data-reveal>
+            <span class="explore-number">02</span><span class="explore-arrow" aria-hidden="true">↗</span>
+            <h3>Projects</h3><p>Have a look at the projects I’ve added.</p>
+          </a>
+          <a class="explore-card" href="skills.html" data-reveal>
+            <span class="explore-number">03</span><span class="explore-arrow" aria-hidden="true">↗</span>
+            <h3>Skills</h3><p>Skills and tools I choose to share.</p>
+          </a>
+          <a class="explore-card" href="working.html" data-reveal>
+            <span class="explore-number">04</span><span class="explore-arrow" aria-hidden="true">↗</span>
+            <h3>In progress</h3><p>What I’m currently working on.</p>
+          </a>
         </div>
       </div>
     </section>

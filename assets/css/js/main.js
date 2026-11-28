@@ -130,6 +130,7 @@ function renderSiteBasics() {
   setText('wordmark', SITE.name);
   setText('footer-wordmark', SITE.name);
   setText('hero-name', SITE.name);
+  setText('hero-monogram', SITE.name.trim().charAt(0).toUpperCase());
   setText('footer-name', SITE.name);
   setText('year', String(new Date().getFullYear()));
   if (SITE.name) {
@@ -166,8 +167,15 @@ function renderSiteBasics() {
   const gh = safeLink(SITE.githubUrl);
   if (gh) {
     const li = document.getElementById('footer-github');
-    li.appendChild(externalLink('GitHub', gh));
-    li.hidden = false;
+    if (li) {
+      li.appendChild(externalLink('GitHub', gh));
+      li.hidden = false;
+    }
+    const homeLink = document.getElementById('home-github');
+    if (homeLink) {
+      homeLink.href = gh;
+      homeLink.hidden = false;
+    }
   }
 }
 
@@ -405,64 +413,6 @@ function setupReveal() {
   items.forEach((el) => observer.observe(el));
 }
 
-function setupTyping() {
-  const h1 = document.getElementById('hero-title');
-  if (!h1 || prefersReducedMotion) return;
-
-  const full = h1.textContent.trim();
-  const phrases = [full, 'Building', 'Exploring', 'Creating'];
-  const text = document.createTextNode(full);
-  const caret = make('span', 'caret');
-  const live = make('span', 'type-live');
-  const sizer = make('span', 'type-sizer', full);
-
-  h1.setAttribute('aria-label', full);
-  h1.textContent = '';
-  sizer.setAttribute('aria-hidden', 'true');
-  live.setAttribute('aria-hidden', 'true');
-  live.append(text, caret);
-  h1.append(sizer, live);
-
-  let index = 0;
-  let length = full.length;
-  let deleting = false;
-
-  function step() {
-    const phrase = phrases[index];
-    let delay = 75;
-
-    if (!deleting && length === phrase.length) {
-      deleting = true;
-      caret.classList.remove('is-typing');
-      setTimeout(step, index === 0 ? 2600 : 1400);
-      return;
-    }
-
-    caret.classList.add('is-typing');
-    if (deleting) {
-      length -= 1;
-      delay = 40;
-      if (length === 0) {
-        deleting = false;
-        index = (index + 1) % phrases.length;
-        delay = 400;
-      }
-    } else {
-      length += 1;
-    }
-    text.nodeValue = phrase.slice(0, length);
-    setTimeout(step, delay);
-  }
-
-  step();
-}
-
-function setupHeroVisual() {
-  const line = document.querySelector('.v-line');
-  if (line) line.setAttribute('pathLength', '1');
-  document.querySelectorAll('.v-bar').forEach((bar, i) => bar.style.setProperty('--i', String(i)));
-}
-
 /* ---------- Start ---------- */
 
 document.documentElement.classList.add('js');
@@ -473,6 +423,4 @@ renderSkills();
 renderWorking();
 setupNav();
 setupBackToTop();
-setupTyping();
-setupHeroVisual();
 setupReveal();
