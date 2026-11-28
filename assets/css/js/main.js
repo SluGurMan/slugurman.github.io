@@ -331,35 +331,99 @@ function setupNav() {
 
 function setupBackToTop() {
   const btn = document.getElementById('to-top');
+  const header = document.querySelector('.site-header');
   let ticking = false;
+  const update = () => {
+    btn.hidden = window.scrollY < 600;
+    header.classList.toggle('scrolled', window.scrollY > 10);
+    ticking = false;
+  };
   window.addEventListener('scroll', () => {
     if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(() => {
-      btn.hidden = window.scrollY < 600;
-      ticking = false;
-    });
+    window.requestAnimationFrame(update);
   }, { passive: true });
+  update();
   btn.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
   });
 }
 
 function setupReveal() {
+  document.querySelectorAll('.hero-copy > *, .hero-media, .footer-inner > *').forEach((el) => el.setAttribute('data-reveal', ''));
   const items = document.querySelectorAll('[data-reveal]');
+
+  items.forEach((el) => {
+    const group = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'));
+    el.style.setProperty('--d', Math.min(group.indexOf(el), 6) * 90 + 'ms');
+  });
+
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('is-visible'));
     return;
   }
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12 });
+    entries.forEach((entry) => entry.target.classList.toggle('is-visible', entry.isIntersecting));
+  }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
   items.forEach((el) => observer.observe(el));
+}
+
+function setupTyping() {
+  const h1 = document.getElementById('hero-title');
+  if (!h1 || prefersReducedMotion) return;
+
+  const full = h1.textContent.trim();
+  const phrases = [full, 'Building', 'Exploring', 'Creating'];
+  const text = document.createTextNode(full);
+  const caret = make('span', 'caret');
+  const live = make('span', 'type-live');
+  const sizer = make('span', 'type-sizer', full);
+
+  h1.setAttribute('aria-label', full);
+  h1.textContent = '';
+  sizer.setAttribute('aria-hidden', 'true');
+  live.setAttribute('aria-hidden', 'true');
+  live.append(text, caret);
+  h1.append(sizer, live);
+
+  let index = 0;
+  let length = full.length;
+  let deleting = false;
+
+  function step() {
+    const phrase = phrases[index];
+    let delay = 75;
+
+    if (!deleting && length === phrase.length) {
+      deleting = true;
+      caret.classList.remove('is-typing');
+      setTimeout(step, index === 0 ? 2600 : 1400);
+      return;
+    }
+
+    caret.classList.add('is-typing');
+    if (deleting) {
+      length -= 1;
+      delay = 40;
+      if (length === 0) {
+        deleting = false;
+        index = (index + 1) % phrases.length;
+        delay = 400;
+      }
+    } else {
+      length += 1;
+    }
+    text.nodeValue = phrase.slice(0, length);
+    setTimeout(step, delay);
+  }
+
+  step();
+}
+
+function setupHeroVisual() {
+  const line = document.querySelector('.v-line');
+  if (line) line.setAttribute('pathLength', '1');
+  document.querySelectorAll('.v-bar').forEach((bar, i) => bar.style.setProperty('--i', String(i)));
 }
 
 /* ---------- Start ---------- */
@@ -372,4 +436,6 @@ renderSkills();
 renderWorking();
 setupNav();
 setupBackToTop();
+setupTyping();
+setupHeroVisual();
 setupReveal();
